@@ -19,7 +19,7 @@
     "recall": 0.938,
     "f1": 0.938
   },
-  "median_ms": 3.75,
+  "median_ms": 3.85,
   "rows": [
     {
       "field": "Маркетинг",
@@ -28,7 +28,7 @@
       "expected": 1,
       "literal": 1,
       "hybrid": 1,
-      "ms": 6.51,
+      "ms": 6.66,
       "kind": "mention"
     },
     {
@@ -38,7 +38,7 @@
       "expected": 1,
       "literal": 0,
       "hybrid": 1,
-      "ms": 4.36,
+      "ms": 5.05,
       "kind": "similar"
     },
     {
@@ -48,7 +48,7 @@
       "expected": 1,
       "literal": 0,
       "hybrid": 1,
-      "ms": 5.09,
+      "ms": 7.16,
       "kind": "similar"
     },
     {
@@ -58,7 +58,7 @@
       "expected": 1,
       "literal": 0,
       "hybrid": 1,
-      "ms": 4.24,
+      "ms": 5.41,
       "kind": "similar"
     },
     {
@@ -68,7 +68,7 @@
       "expected": 0,
       "literal": 0,
       "hybrid": 0,
-      "ms": 3.36,
+      "ms": 4.9,
       "kind": "missing"
     },
     {
@@ -78,7 +78,7 @@
       "expected": 0,
       "literal": 0,
       "hybrid": 0,
-      "ms": 3.85,
+      "ms": 3.83,
       "kind": "missing"
     },
     {
@@ -88,7 +88,7 @@
       "expected": 0,
       "literal": 0,
       "hybrid": 0,
-      "ms": 3.91,
+      "ms": 3.94,
       "kind": "check"
     },
     {
@@ -98,7 +98,7 @@
       "expected": 0,
       "literal": 0,
       "hybrid": 0,
-      "ms": 3.53,
+      "ms": 3.16,
       "kind": "missing"
     },
     {
@@ -108,7 +108,7 @@
       "expected": 1,
       "literal": 1,
       "hybrid": 1,
-      "ms": 3.8,
+      "ms": 4.05,
       "kind": "mention"
     },
     {
@@ -118,7 +118,7 @@
       "expected": 1,
       "literal": 0,
       "hybrid": 1,
-      "ms": 3.53,
+      "ms": 4.21,
       "kind": "similar"
     },
     {
@@ -128,7 +128,7 @@
       "expected": 1,
       "literal": 0,
       "hybrid": 1,
-      "ms": 3.45,
+      "ms": 3.77,
       "kind": "similar"
     },
     {
@@ -138,7 +138,7 @@
       "expected": 1,
       "literal": 0,
       "hybrid": 1,
-      "ms": 3.89,
+      "ms": 3.92,
       "kind": "similar"
     },
     {
@@ -148,7 +148,7 @@
       "expected": 0,
       "literal": 0,
       "hybrid": 0,
-      "ms": 3.97,
+      "ms": 3.11,
       "kind": "missing"
     },
     {
@@ -158,7 +158,7 @@
       "expected": 0,
       "literal": 0,
       "hybrid": 0,
-      "ms": 3.61,
+      "ms": 3.3,
       "kind": "missing"
     },
     {
@@ -168,7 +168,7 @@
       "expected": 0,
       "literal": 0,
       "hybrid": 0,
-      "ms": 3.42,
+      "ms": 3.57,
       "kind": "check"
     },
     {
@@ -178,7 +178,7 @@
       "expected": 0,
       "literal": 0,
       "hybrid": 0,
-      "ms": 3.47,
+      "ms": 3.18,
       "kind": "missing"
     },
     {
@@ -188,7 +188,7 @@
       "expected": 1,
       "literal": 1,
       "hybrid": 1,
-      "ms": 3.69,
+      "ms": 3.37,
       "kind": "mention"
     },
     {
@@ -198,7 +198,7 @@
       "expected": 1,
       "literal": 0,
       "hybrid": 1,
-      "ms": 4.14,
+      "ms": 4.0,
       "kind": "similar"
     },
     {
@@ -208,7 +208,7 @@
       "expected": 1,
       "literal": 0,
       "hybrid": 1,
-      "ms": 3.37,
+      "ms": 4.19,
       "kind": "similar"
     },
     {
@@ -218,7 +218,7 @@
       "expected": 1,
       "literal": 0,
       "hybrid": 1,
-      "ms": 3.11,
+      "ms": 3.38,
       "kind": "similar"
     },
     {
@@ -228,7 +228,7 @@
       "expected": 0,
       "literal": 0,
       "hybrid": 1,
-      "ms": 3.44,
+      "ms": 3.52,
       "kind": "similar"
     },
     {
@@ -238,7 +238,7 @@
       "expected": 0,
       "literal": 0,
       "hybrid": 0,
-      "ms": 3.83,
+      "ms": 3.13,
       "kind": "missing"
     },
     {
@@ -248,7 +248,7 @@
       "expected": 0,
       "literal": 0,
       "hybrid": 0,
-      "ms": 3.47,
+      "ms": 3.21,
       "kind": "check"
     },
     {
@@ -258,7 +258,7 @@
       "expected": 0,
       "literal": 0,
       "hybrid": 0,
-      "ms": 3.37,
+      "ms": 3.57,
       "kind": "missing"
     },
     {
@@ -268,7 +268,7 @@
       "expected": 1,
       "literal": 1,
       "hybrid": 1,
-      "ms": 3.89,
+      "ms": 3.81,
       "kind": "mention"
     },
     {
@@ -278,7 +278,7 @@
       "expected": 1,
       "literal": 0,
       "hybrid": 0,
-      "ms": 3.62,
+      "ms": 3.39,
       "kind": "missing"
     },
     {
@@ -288,7 +288,7 @@
       "expected": 1,
       "literal": 0,
       "hybrid": 1,
-      "ms": 5.01,
+      "ms": 3.66,
       "kind": "similar"
     },
     {
@@ -298,7 +298,7 @@
       "expected": 1,
       "literal": 0,
       "hybrid": 1,
-      "ms": 3.91,
+      "ms": 4.32,
       "kind": "similar"
     },
     {
@@ -308,7 +308,7 @@
       "expected": 0,
       "literal": 0,
       "hybrid": 0,
-      "ms": 3.7,
+      "ms": 4.21,
       "kind": "missing"
     },
     {
@@ -318,7 +318,7 @@
       "expected": 0,
       "literal": 0,
       "hybrid": 0,
-      "ms": 4.18,
+      "ms": 4.32,
       "kind": "missing"
     },
     {
@@ -328,7 +328,7 @@
       "expected": 0,
       "literal": 0,
       "hybrid": 0,
-      "ms": 4.39,
+      "ms": 4.98,
       "kind": "check"
     },
     {
@@ -338,7 +338,7 @@
       "expected": 0,
       "literal": 0,
       "hybrid": 0,
-      "ms": 3.5,
+      "ms": 3.87,
       "kind": "missing"
     }
   ]

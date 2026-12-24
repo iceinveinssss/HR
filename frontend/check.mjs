@@ -27,8 +27,14 @@ try {
   await page.goto(process.env.FORMA_URL || "http://127.0.0.1:8074");
   await page.locator(".detail").waitFor();
   await shot("desktop");
+  const selected = await page.locator(".quote").first().textContent();
   await page.locator(".quote").first().click();
   await page.locator(".source mark").waitFor();
+  assert.equal(
+    await page.locator(".source mark").textContent(),
+    selected.split("»")[0].slice(1),
+  );
+  await shot("source");
   await click("Сравнить");
   await page.locator(".twins").first().waitFor();
   await shot("compare");
@@ -40,10 +46,17 @@ try {
   await click("Фильтр по этапу");
   await page.getByLabel("Фильтр этапа").selectOption("star");
   assert.equal(await page.locator(".profile").count(), 1);
+  await page.getByLabel("Поиск").fill("Анна");
+  await page.getByLabel("Сортировка").selectOption("name");
+  assert.equal(await page.locator(".profile").count(), 1);
+  await shot("filters");
   await click("В избранное");
   await click("Сбросить фильтры");
   await page.getByLabel("Сортировка").selectOption("score");
-  assert.equal(await page.locator(".profile strong").first().innerText(),"100%");
+  assert.equal(
+    await page.locator(".profile strong").first().innerText(),
+    "100%",
+  );
   await page.getByLabel("Сортировка").selectOption("date");
   await click("Вакансии");
   await shot("vacancies");
@@ -58,34 +71,62 @@ try {
   await page.setViewportSize({ width: 1440, height: 900 });
   await click("Войти");
   await click("Создать аккаунт");
-  await page.getByLabel("Имя пользователя").fill("Тест " + Date.now());
+  await page.getByLabel("Имя пользователя").fill("Учебный отдел");
+  await shot("register");
   await page.getByLabel("Пароль").fill("local-ui-check");
   await click("Зарегистрироваться");
   await page.getByText("Создайте первую вакансию").waitFor();
+  await shot("personal");
   await click("Новая вакансия");
   await page.getByLabel("Название вакансии").fill("Логист");
   await page.getByLabel("Требования, до 20 пунктов").fill("Excel, 1С");
+  await shot("new-job");
   await click("Сохранить");
   await click("Загрузить резюме");
   await page.locator("[type=file]").setInputFiles({
     name: "resume.txt",
     mimeType: "text/plain",
-    buffer: Buffer.from("3 года. Создавал отчёты в Excel."),
+    buffer: Buffer.from("Опыт работы 3 года. Веду реестр поставок в Excel."),
   });
-  await page.getByLabel("Имя кандидата").fill("Тестовый профиль");
+  await page.getByLabel("Имя кандидата").fill("Илья Лебедев");
   await page.waitForFunction(() =>
     document.querySelector("textarea")?.value.includes("Excel"),
   );
+  assert.equal(
+    await page.getByRole("textbox", { name: "Опыт", exact: true }).inputValue(),
+    "3 года",
+  );
+  await page
+    .getByRole("textbox", { name: "Опыт", exact: true })
+    .fill("3 года 2 месяца");
+  await shot("upload");
   await click("Проверить резюме");
-  await page.getByRole("heading", { name: "Тестовый профиль" }).waitFor();
+  await page.getByRole("heading", { name: "Илья Лебедев" }).waitFor();
   assert.equal(await page.locator(".coverage strong").textContent(), "50%");
+  await shot("before");
+  await click("Вакансии");
+  await click("Изменить Логист");
+  await page.getByLabel("Требования, до 20 пунктов").fill("Excel");
+  await shot("edit");
+  await click("Сохранить");
+  await page.locator(".coverage strong").filter({ hasText: "100%" }).waitFor();
+  await shot("after");
   await page.getByLabel("Этап подбора").selectOption({ label: "Интервью" });
+  await page.waitForFunction(() =>
+    document
+      .querySelector(".detail select")
+      ?.selectedOptions[0].textContent.includes("Интервью"),
+  );
+  await click("История");
+  await page.locator(".detail h4").filter({ hasText: "Новый" }).waitFor();
+  await shot("history");
   await click("Аналитика");
   await page
     .locator(".stat")
     .filter({ hasText: "Интервью" })
     .getByText("1", { exact: true })
     .waitFor();
+  await shot("summary");
   await click("Выйти");
   await page.getByText("Демо-данные").waitFor();
   assert.deepEqual(errors, []);
