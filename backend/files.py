@@ -36,6 +36,16 @@ def extract(filename: str, data: bytes) -> str:
     return text.replace("\x00", "").strip()
 
 
+DURATION = r"\b\d{1,2}\s+(?:(?:год(?:а)?|лет)(?:\s+\d{1,2}\s+месяц(?:а|ев)?)?|месяц(?:а|ев)?)\b"
+
+
 def experience(content):
-    result = re.search(r"\b\d{1,2}\s+(?:год(?:а)?|лет|месяц(?:а|ев)?)\b", content, re.I)
-    return result.group() if result else "Не указан"
+    """Prefer total experience. Do not treat age or arbitrary dates as tenure."""
+    for prefix in (r"(?:общий|суммарный)\s+(?:трудовой\s+)?(?:стаж|опыт)",
+                   r"стаж|опыт работы|опыт"):
+        match = re.search(rf"\b(?:{prefix})(?: работы)?\s*[:—–-]?\s*({DURATION})",
+                          content, re.I)
+        if match:
+            return " ".join(match[1].split())
+    match = re.match(rf"\s*({DURATION})(?=[.;,\n]|$|\s+(?:работ|вед|пиш|занима))", content, re.I)
+    return match[1] if match else "Не указан"

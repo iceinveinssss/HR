@@ -59,28 +59,70 @@ def embed(texts):
     return np.vstack(batches)
 
 
-def analyze(requirements, body):
-    parts = [s.strip() for s in re.split(r"[\n;]+|(?<=[.!?])\s+", body) if len(s.strip()) > 1]
-    chunks = [s[i:i+350] for s in parts for i in range(0, len(s), 350)]
-    if not chunks or len(chunks) > 160:
+VERSION = 2
+THRESHOLD = 0.56
+BOUNDARY = re.compile(r"[\n;]+|(?<=[.!?])\s+|,\s*(?=(?:но|зато|а|однако|не|без|планирую)\b)", re.I)
+UNCERTAIN = re.compile(
+    r"\b(?:не|нет|без|никогда|no|not|never|планиру\w*|собираюсь|хочу|намерен[а]?|"
+    r"хотел[а]? бы|предстоит|в планах|буду изучать)\b", re.I)
+META = re.compile(r"^(?:резюме|фио|должность|желаемая должность|возраст|"
+                  r"телефон|e-?mail|(?:общий )?(?:стаж|опыт работы))\s*[:—–-]?", re.I)
+
+
+def normalized(text):
+    return re.sub(r"\b1c\b", "1с", text.casefold().replace("ё", "е"))
+
+
+def fragments(body):
+    lines = [line.strip() for line in body.splitlines() if line.strip()]
+    # Only skip a name/title pair in a structured header, never arbitrary skills.
+    if (len(lines) >= 3 and re.fullmatch(r"[А-ЯЁ][а-яё-]+(?: [А-ЯЁ][а-яё-]+){1,2}", lines[0])
+            and len(lines[1].split()) <= 5 and not re.search(r"[.,;:!?]", lines[1])
+            and META.match(lines[2])):
+        lines = lines[2:]
+    parts = []
+    for line in lines:
+        for part in BOUNDARY.split(line):
+            part = part.strip()
+            prefix = META.match(part)
+            if prefix and (not part[prefix.end():] or re.fullmatch(
+                    r"[\d\s.,]+(?:года?|лет|месяц(?:а|ев)?)[.\s]*", part[prefix.end():], re.I)
+                    or re.match(r"(?:фио|должность|желаемая|телефон|возраст|e-?mail)\b", part, re.I)):
+                continue
+            if len(part) > 1:
+                parts.extend(part[i:i+350] for i in range(0, len(part), 350))
+    if len(parts) > 160:
         raise ValueError("Нужен текст резюме объёмом от 1 до 160 фрагментов.")
+    return parts
+
+
+def analyze(requirements, body):
+    chunks = fragments(body)
+    if not chunks or not requirements:
+        raise ValueError("Добавьте описание опыта и требования вакансии.")
     vectors = embed(requirements + chunks)
     size = len(requirements)
     matrix = vectors[:size] @ vectors[size:].T
+    texts = [normalized(part) for part in chunks]
+    uncertain = [bool(UNCERTAIN.search(re.sub(
+        r"\b(?:без ошибок|без задержек|не только|не менее)\b", "", text))) for text in texts]
     evidence = []
     for term, row in zip(requirements, matrix):
-        literal = re.compile(r"(?<![\w+#])" + re.escape(term) + r"(?![\w+#])", re.I)
-        direct = [i for i, part in enumerate(chunks) if literal.search(part)]
-        best = max(direct or range(len(chunks)), key=lambda idx: row[idx])
-        quote = chunks[best]
-        negative = re.search(r"\b(?:не|нет|без|никогда|no|not|never)\b", quote, re.I)
-        kind = "mention" if direct else ("similar" if row[best] >= 0.56 else "missing")
-        if negative and kind != "missing":
+        literal = re.compile(r"(?<![\w+#])" + re.escape(normalized(term)) + r"(?![\w+#])")
+        direct = [i for i, part in enumerate(texts) if literal.search(part)]
+        positive = [i for i in direct if not uncertain[i]]
+        best = max(positive or direct or range(len(chunks)), key=lambda idx: row[idx])
+        # Require explicit spelling for short tool names, e.g. Java vs JavaScript.
+        tool = re.fullmatch(r"[a-z0-9+#.с-]+", normalized(term))
+        kind = "mention" if direct else "missing"
+        if not direct and not tool and row[best] >= THRESHOLD:
+            kind = "similar"
+        if uncertain[best] and kind != "missing":
             kind = "check"
-        evidence.append(dict(term=term, kind=kind, fragment=quote if kind != "missing" else "",
+        evidence.append(dict(term=term, kind=kind, fragment=chunks[best] if kind != "missing" else "",
                              similarity=round(float(row[best]), 3)))
     coverage = sum(item["kind"] in ("mention", "similar") for item in evidence)
-    return {"score": round(100 * coverage / size), "items": evidence}
+    return {"score": round(100 * coverage / size), "items": evidence, "version": VERSION}
 
 
 if __name__ == "__main__":

@@ -26,7 +26,8 @@ export function Avatar({ p }: { p: Profile }) {
 }
 
 function Highlight({ text, term }: { text: string; term: string }) {
-  const i = term ? text.toLowerCase().indexOf(term.toLowerCase()) : -1;
+  const normalize = (s: string) => s.toLowerCase().replaceAll("ё", "е").replace(/1c/g, "1с");
+  const i = term ? normalize(text).indexOf(normalize(term)) : -1;
   return i < 0 ? (
     <>{text}</>
   ) : (

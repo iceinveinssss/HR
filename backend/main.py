@@ -16,7 +16,7 @@ from sqlalchemy.orm import DeclarativeBase, Session
 
 from .demo import DEMO
 from .files import experience, extract
-from .model import ROOT, analyze
+from .model import ROOT, VERSION, analyze
 
 database = os.getenv("DATABASE_URL", f"sqlite:///{ROOT / '.local' / 'forma.db'}")
 engine = create_engine(database)
@@ -80,6 +80,17 @@ async def startup(app):
     with Session(engine) as db:
         if not db.scalar(select(Account).where(Account.name == "Демо")):
             seed(db)
+        # Recompute old results once, keeping the original text and stage history.
+        for profile, job in db.execute(select(Profile, Job).join(Job)):
+            if profile.result.get("version") != VERSION:
+                try:
+                    profile.result = analyze(job.requirements, profile.body)
+                except ValueError:
+                    # A legacy document consisting only of metadata has no evidence.
+                    profile.result = dict(version=VERSION, score=0, items=[
+                        dict(term=t, kind="missing", fragment="", similarity=0)
+                        for t in job.requirements])
+        db.commit()
     yield
 
 
@@ -185,7 +196,10 @@ def save_job(data: Vacancy, db: DB, user: User, job_id: int | None = None):
     terms = list(dict.fromkeys(data.requirements))
     if job_id and job.requirements != terms:
         for p in db.scalars(select(Profile).where(Profile.job == job_id)):
-            p.result = analyze(terms, p.body)
+            try:
+                p.result = analyze(terms, p.body)
+            except ValueError as exc:
+                raise HTTPException(422, str(exc))
     job.title, job.requirements = data.title, terms
     db.add(job)
     db.commit()
