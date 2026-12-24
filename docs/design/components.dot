@@ -1,0 +1,7 @@
+digraph G { graph [rankdir=TB, pad=0.15,nodesep=.34,ranksep=.46,bgcolor="white"];node [shape=box,fontname="Arial",fontsize=13,margin="0.16,0.12",style=filled,color="#304355",fillcolor="#edf2f6"];edge[fontname="Arial",fontsize=12,color="#324a5b"];
+ route[label="Обработчики запросов\nmain.py",fillcolor="#d5efeb"];
+ read[label="Извлечение текста\nfiles.py"]; compute[label="Сопоставление\nmodel.py"];store[label="Сессия БД\nSQLAlchemy"];
+ route->read;route->compute;route->store;
+ read->parsers[label=" файл"];parsers[label="PyMuPDF, python-docx"];
+ compute->embed;embed[label="Токенизация и MiniLM"];
+ store->tables;tables[label="Account, Job, Profile"];}

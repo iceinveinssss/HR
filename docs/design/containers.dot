@@ -1,0 +1,6 @@
+digraph G { graph [rankdir=TB, pad=0.15,nodesep=.34,ranksep=.46,bgcolor="white"];node [shape=box,fontname="Arial",fontsize=13,margin="0.16,0.12",style=filled,color="#304355",fillcolor="#edf2f6"];edge[fontname="Arial",fontsize=12,color="#324a5b"];
+ browser[label="Браузер  /  React + TypeScript"];
+ api[label="Локальный сервер  /  FastAPI",fillcolor="#d5efeb"];
+ db[label="SQLite\nВакансии и отклики",shape=cylinder]; ml[label="MiniLM\nONNX Runtime"];
+ browser->api[label="  HTTP на 127.0.0.1",dir=both];
+ api->db[label="  SQLAlchemy",dir=both];api->ml[label="  Векторы",dir=both];}

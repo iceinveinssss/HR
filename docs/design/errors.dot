@@ -1,0 +1,5 @@
+digraph G { graph [rankdir=LR, pad=0.15,nodesep=.34,ranksep=.46,bgcolor="white"];node [shape=box,fontname="Arial",fontsize=13,margin="0.16,0.12",style=filled,color="#304355",fillcolor="#edf2f6"];edge[fontname="Arial",fontsize=12,color="#324a5b"];
+ node[shape=plain]; a[label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="15">
+ <TR><TD>Ручная разметка</TD><TD>Найдено</TD><TD>Не найдено</TD></TR>
+ <TR><TD>Есть подтверждение</TD><TD BGCOLOR="#c3e9e1">15</TD><TD BGCOLOR="#f9e3ce">1</TD></TR>
+ <TR><TD>Нет подтверждения</TD><TD BGCOLOR="#f9e3ce">1</TD><TD BGCOLOR="#c3e9e1">15</TD></TR></TABLE>>];}

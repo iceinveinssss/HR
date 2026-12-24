@@ -1,0 +1,6 @@
+digraph G { graph [rankdir=LR, pad=0.15,nodesep=.34,ranksep=.46,bgcolor="white"];node [shape=box,fontname="Arial",fontsize=13,margin="0.16,0.12",style=filled,color="#304355",fillcolor="#edf2f6"];edge[fontname="Arial",fontsize=12,color="#324a5b"];
+ node[shape=record];
+ a[label="{accounts|id : PK\lname : unique\lpassword : hash\l}"];
+ b[label="{jobs|id : PK\lowner : FK\ltitle : text\lrequirements : JSON\l}"];
+ c[label="{profiles|id : PK\ljob : FK\lname, role, years\lstage, body\lresult, history : JSON\lcreated : integer\l}"];
+ a->b[label=" 1 : N "];b->c[label=" 1 : N "];}

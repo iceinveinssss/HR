@@ -1,0 +1,5 @@
+digraph G { graph [rankdir=LR, pad=0.15,nodesep=.34,ranksep=.46,bgcolor="white"];node [shape=box,fontname="Arial",fontsize=13,margin="0.16,0.12",style=filled,color="#304355",fillcolor="#edf2f6"];edge[fontname="Arial",fontsize=12,color="#324a5b"];
+ user[label="Специалист HR"];
+ app[label="Forma\nАнализ откликов",fillcolor="#d5efeb"];
+ docs[label="PDF, DOCX, TXT",shape=note];
+ user->app[label=" требования "];app->user[label=" фрагменты "];docs->app[label=" текст "];}

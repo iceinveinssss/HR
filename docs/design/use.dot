@@ -1,0 +1,6 @@
+digraph G { graph [rankdir=LR, pad=0.15,nodesep=.34,ranksep=.46,bgcolor="white"];node [shape=box,fontname="Arial",fontsize=13,margin="0.16,0.12",style=filled,color="#304355",fillcolor="#edf2f6"];edge[fontname="Arial",fontsize=12,color="#324a5b"];
+ user[shape=plaintext,label="Специалист\nHR-службы"];
+ node[shape=ellipse];
+ subgraph cluster_use {label="Forma";color="#708393";fontname="Arial";
+ a[label="Настроить вакансию"];b[label="Проверить резюме"];c[label="Сопоставить два отклика"];d[label="Изменить этап"];e[label="Посмотреть аналитику"];}
+ user->{a b c d e}[dir=none];}

@@ -36,6 +36,15 @@ try {
   await click("Разбор резюме");
   await page.getByLabel("Поиск").fill("неттакогокандидата");
   await click("Сбросить фильтры");
+  await click("В избранное");
+  await click("Фильтр по этапу");
+  await page.getByLabel("Фильтр этапа").selectOption("star");
+  assert.equal(await page.locator(".profile").count(), 1);
+  await click("В избранное");
+  await click("Сбросить фильтры");
+  await page.getByLabel("Сортировка").selectOption("score");
+  assert.equal(await page.locator(".profile strong").first().innerText(),"100%");
+  await page.getByLabel("Сортировка").selectOption("date");
   await click("Вакансии");
   await shot("vacancies");
   await click("Аналитика");
