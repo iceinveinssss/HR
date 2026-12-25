@@ -80,7 +80,7 @@ npm.cmd --prefix frontend run build
 
 - [Пояснительная записка Word](docs/Coursework.docx) и [PDF](docs/Coursework.pdf)
 - [Презентация с заметками докладчика](docs/Defense.pptx)
-- [Выступление и ответы на вопросы](docs/defense-script.md)
+- [Краткий доклад с маршрутом показа](docs/defense-short.md) и [расширенный текст с ответами на вопросы](docs/defense-script.md)
 - [Требования и план испытаний](docs/test-plan.md) и [условия эксперимента](docs/protocol.md)
 - [Макет интерфейса](docs/design/wireframe.png) и [схема SQLite](backend/schema.sql)
 - [Диаграммы и исходники Graphviz](docs/design)

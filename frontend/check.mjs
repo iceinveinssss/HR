@@ -24,7 +24,18 @@ const shot = async (name) => {
   await page.screenshot({ path: dir + "/" + name + ".png" });
 };
 try {
-  await page.goto(process.env.FORMA_URL || "http://127.0.0.1:8074");
+  if (!process.env.FORMA_URL)
+    throw new Error(
+      "Run python -m tests.browser with a fresh temporary database",
+    );
+  const origin = new URL(process.env.FORMA_URL).origin;
+  await page.route("**/*", (route) => {
+    if (new URL(route.request().url()).origin === origin)
+      return route.continue();
+    errors.push("Unexpected external request: " + route.request().url());
+    return route.abort();
+  });
+  await page.goto(origin);
   await page.locator(".detail").waitFor();
   await shot("desktop");
   const selected = await page.locator(".quote").first().textContent();
@@ -129,6 +140,52 @@ try {
   await shot("summary");
   await click("Выйти");
   await page.getByText("Демо-данные").waitFor();
+  // Rehearse the defense on a typical projector with the seeded demo profiles.
+  await page.setViewportSize({ width: 1366, height: 768 });
+  const vacancy = page.getByLabel("Вакансия", { exact: true });
+  await vacancy.selectOption({ label: "Интернет-маркетолог" });
+  await page.locator(".profile").filter({ hasText: "Анна Миронова" }).click();
+  const value = () => page.locator(".coverage strong").textContent();
+  assert.equal(await value(), "67%");
+  await page.locator(".quote").first().click();
+  await page.locator(".source mark").waitFor();
+  assert.match(
+    await page.locator(".source mark").textContent(),
+    /Яндекс Директ/,
+  );
+  await vacancy.selectOption({ label: "Python-разработчик" });
+  await page.locator(".profile").filter({ hasText: "Никита Фомин" }).click();
+  const skill = page
+    .locator(".evidence section")
+    .filter({ hasText: "Тестирование программ" });
+  assert.match(await skill.textContent(), /Проверяю качество приложений/);
+  assert.equal(await value(), "100%");
+  await click("Сравнить");
+  const compared = await page.locator(".detail .twins").first().textContent();
+  assert.match(compared, /Ольга Синицына · 40%/);
+  await click("Аналитика");
+  const stats = await page.locator(".stat").allTextContents();
+
+  assert.ok(stats.includes("Python2 из 2") && stats.includes("Docker1 из 2"));
+  await click("Подбор");
+  await vacancy.selectOption({ label: "Логист" });
+  await click("Загрузить резюме");
+  await page.locator("[type=file]").setInputFiles("../data/Логист.txt");
+  await page.getByLabel("Имя кандидата").fill("Кирилл Туманов");
+  await page.waitForFunction(() =>
+    document.querySelector("textarea")?.value.includes("Excel"),
+  );
+  await click("Проверить резюме");
+  await page.getByRole("heading", { name: "Кирилл Туманов" }).waitFor();
+  assert.equal(await value(), "75%");
+  assert.match(
+    await page
+      .locator(".evidence section")
+      .filter({ hasText: "1С" })
+      .textContent(),
+    /Уточнить/,
+  );
+  console.log("Logistics", await value());
   assert.deepEqual(errors, []);
   console.log(
     "OK: desktop, mobile, evidence, history, comparison, filters, registration, vacancy, upload, matching, stages, analytics, logout",
